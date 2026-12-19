@@ -229,6 +229,7 @@ function startTurn(room) {
   if (r.turnIndex >= r.order.length) return endTransmission(room);
   const p = currentPlayer(room);
   r.stage = 'ready';
+  r.draft = '';
   if (!p) { r.turnIndex++; return startTurn(room); } // player removed mid-round
   if (p.id === r.moleId) {
     // Best: fits the message and isn't already done. Top up with ones that at least fit, then anything.
@@ -272,6 +273,7 @@ function recordSubmission(room, pid, text, timedOut) {
   const r = room.roundState;
   if (pid === r.moleId && !r.objective) r.objective = r.objectiveOptions[0] || null;
   const prev = r.incoming;
+  // timedOut: false | 'draft' (ran out of time, unfinished text passed on) | true (empty box, static)
   r.submissions.push({ playerId: pid, text, timedOut, diff: wordDiff(prev, text) });
   r.incoming = text;
   r.turnIndex++;
@@ -289,7 +291,16 @@ function submitTurn(room, pid, text) {
 function timeoutTurn(room) {
   const r = room.roundState;
   if (room.phase !== 'transmit') return;
-  recordSubmission(room, r.order[r.turnIndex], staticify(r.incoming), true);
+  // Out of time: pass on whatever they'd typed. Only an empty box becomes static.
+  const draft = r.stage === 'write' ? (r.draft || '').replace(/\s+/g, ' ').trim().slice(0, 600) : '';
+  if (draft) recordSubmission(room, r.order[r.turnIndex], draft, 'draft');
+  else recordSubmission(room, r.order[r.turnIndex], staticify(r.incoming), true);
+}
+
+function updateDraft(room, pid, text) {
+  const r = room.roundState;
+  if (room.phase !== 'transmit' || r.stage !== 'write' || r.order[r.turnIndex] !== pid) return;
+  r.draft = String(text || '').slice(0, 600);
 }
 
 function endTransmission(room) {
@@ -540,6 +551,7 @@ io.on('connection', socket => {
   socket.on('ready', () => { if (room && me) playerReady(room, actor()); });
   socket.on('objective', oid => { if (room && me) chooseObjective(room, actor(), oid); });
   socket.on('submit', text => { if (room && me) submitTurn(room, actor(), text); });
+  socket.on('draft', text => { if (room && me) updateDraft(room, actor(), text); });
 
   socket.on('chat', text => {
     if (!room || !me || !['discuss', 'vote', 'judge', 'results', 'final'].includes(room.phase)) return;

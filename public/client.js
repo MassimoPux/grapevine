@@ -95,8 +95,12 @@ function renderDiff(diff) {
 function historyView(hist) {
   return h('div', { class: 'chain' },
     h('div', { class: 'node', html: bunchSVG(false) }, h('div', { class: 'card orig' }, h('b', null, 'Original message'), hist.original)),
-    hist.versions.map(v => h('div', { class: 'node' + (v.timedOut ? ' withered' : ''), html: bunchSVG(v.timedOut) },
-      h('div', { class: 'card' }, h('b', null, v.name + (v.timedOut ? ' · timed out' : '')), renderDiff(v.diff)))));
+    hist.versions.map(v => {
+      const dead = v.timedOut === true; // empty box → static
+      const note = v.timedOut === true ? ' · timed out' : v.timedOut === 'draft' ? ' · ran out of time' : '';
+      return h('div', { class: 'node' + (dead ? ' withered' : ''), html: bunchSVG(dead) },
+        h('div', { class: 'card' }, h('b', null, v.name + note), renderDiff(v.diff)));
+    }));
 }
 
 function chatBox() {
@@ -358,6 +362,8 @@ screens.turn = () => {
   const msgwrap = h('div', { class: 'msgwrap' }, msg, h('div', { class: 'shutter', html: `<div class="sign">${grapeSVG()}LOCKED${grapeSVG()}</div>` }));
   const viewbar = h('div', { class: 'viewbar' });
   const ta = h('textarea', { disabled: true, placeholder: 'Memorise it — you can write once it locks.', autocomplete: 'off', spellcheck: 'false' });
+  // Keep the server up to date, so unfinished text is passed on if time runs out.
+  ta.addEventListener('input', () => socket.emit('draft', ta.value));
   const submit = btn('Pass it on', () => { const v = ta.value.trim(); if (!v) return toast('Write the message first'); submit.disabled = true; socket.emit('submit', v); });
   submit.disabled = true;
   const objBox = h('div');

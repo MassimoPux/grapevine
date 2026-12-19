@@ -20,7 +20,7 @@ New → Web Service → connect this repo. `render.yaml` sets the build and star
 
 1. **Transmission.** The order is random and the Mole can be in any position. When it's your turn, you press **I'm ready**. The button only arms after 1.5 seconds, so a tap carried over from the waiting mini-game can't trigger it. Then the message shows for `viewSec` seconds and locks. Your writing timer (`turnSec`) only starts once it locks, and you can't type before then.
    - **The Mole** keeps the message on screen for their whole turn and picks one of 3 objectives. Their turn takes exactly as long as everyone else's.
-   - **Timeouts:** missing the ready button or the writing timer passes on the incoming message with half of its words replaced by `[static]`.
+   - **Timeouts:** if the writing timer runs out, whatever the player had typed is passed on as it is. Only an empty box, or missing the ready button, passes on the incoming message with half of its words replaced by `[static]`.
    - Waiting players never see whose turn it is or how long anyone takes.
 2. **Discussion.** The full chain is revealed, with word-level changes highlighted, and there's a chat.
 3. **Voting.** Votes are secret and simultaneous. You can't vote for yourself, and you can skip if the host allows it.
