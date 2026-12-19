@@ -34,10 +34,32 @@ function toast(msg) {
 }
 
 // ---------- icons ----------
-const grapeSVG = (stroke = '#ff5cf0', glow = 'glowP') => `<svg viewBox="0 0 14 18"><g class="${glow}" fill="none" stroke="${stroke}" stroke-width="1.3"><path d="M7 1 c0 2 1 3 3 3" stroke="#7dff4f"/><circle cx="7" cy="6" r="2.4"/><circle cx="4.2" cy="9.4" r="2.4"/><circle cx="9.8" cy="9.4" r="2.4"/><circle cx="7" cy="12.8" r="2.4"/><circle cx="7" cy="16" r="1.8"/></g></svg>`;
-const bunchSVG = dead => `<svg class="bunch" viewBox="0 0 22 26"><g class="${dead ? '' : 'glowP'}" fill="${dead ? 'none' : 'rgba(255,92,240,.15)'}" stroke="${dead ? '#6a5a5a' : '#ff5cf0'}" stroke-width="1.4"><path d="M11 0 v4" stroke="${dead ? '#55553f' : '#7dff4f'}"/><circle cx="11" cy="7" r="3.2"/><circle cx="7" cy="11" r="3.2"/><circle cx="15" cy="11" r="3.2"/><circle cx="11" cy="15" r="3.2"/><circle cx="8" cy="19.5" r="2.6"/><circle cx="14" cy="19.5" r="2.6"/><circle cx="11" cy="23.5" r="2.2"/></g></svg>`;
+// Grape bunches drawn like the logo: hex-packed rows with small gaps, a stem and a leaf.
+// overflow:visible (in CSS) lets the glow spread naturally instead of being clipped to a box.
+function bunchIcon(rows, r, { stroke = '#ff5cf0', fill = 'rgba(255,92,240,.18)', stem = '#7dff4f', glow = 'glowP', cls = '', shine = true } = {}) {
+  const gap = r * 0.32, d = 2 * r + gap, dy = d * 0.87, maxN = Math.max(...rows);
+  const W = maxN * d - gap, top = r * 2.2, H = top + 2 * r + (rows.length - 1) * dy;
+  const cx = W / 2, sw = Math.max(0.9, r * 0.26);
+  let g = '';
+  rows.forEach((n, ri) => {
+    const y = top + r + ri * dy;
+    for (let i = 0; i < n; i++) {
+      const x = cx + (i - (n - 1) / 2) * d;
+      g += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r}"/>`;
+      if (shine) g += `<path d="M${(x - r * .5).toFixed(2)} ${(y - r * .05).toFixed(2)} A${r * .55} ${r * .55} 0 0 1 ${(x - r * .02).toFixed(2)} ${(y - r * .55).toFixed(2)}" fill="none" stroke="#ffe6fb" stroke-width="${(sw * .7).toFixed(2)}" stroke-linecap="round" opacity=".8"/>`;
+    }
+  });
+  const stemPath = `<path d="M${cx} ${top} C${cx} ${top - r * .9} ${cx + r * .4} ${top - r * 1.6} ${cx + r * 1.2} ${top - r * 1.9}" fill="none" stroke="${stem}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  const leafPath = `<path d="M${cx + r * .15} ${top - r * .9} c${r * .6} ${-r * .9} ${r * 1.9} ${-r * 1.1} ${r * 2.5} ${-r * .55} c${-r * .4} ${r * .8} ${-r * 1.6} ${r * 1.1} ${-r * 2.5} ${r * .55} z" fill="rgba(125,255,79,.2)" stroke="${stem}" stroke-width="${(sw * .8).toFixed(2)}" stroke-linejoin="round"/>`;
+  return `<svg class="${cls}" viewBox="0 0 ${(W + r * 1.4).toFixed(2)} ${H.toFixed(2)}" style="overflow:visible"><g class="${glow}">${stemPath}${leafPath}<g fill="${fill}" stroke="${stroke}" stroke-width="${sw}">${g}</g></g></svg>`;
+}
+const grapeSVG = (stroke = '#ff5cf0', glow = 'glowP') => bunchIcon([3, 2, 1], 2.4, {
+  stroke, glow, fill: stroke === '#7dff4f' ? 'rgba(125,255,79,.18)' : stroke === '#ff5cf0' ? 'rgba(255,92,240,.18)' : 'rgba(125,106,138,.15)', shine: false });
+const bunchSVG = dead => dead
+  ? bunchIcon([3, 2, 1], 3.2, { cls: 'bunch', stroke: '#6a5a5a', fill: 'none', stem: '#55553f', glow: '', shine: false })
+  : bunchIcon([3, 2, 1], 3.2, { cls: 'bunch' });
 const tendril = cls => `<svg class="tendril ${cls} glowG" viewBox="0 0 46 46" fill="none" stroke="#7dff4f" stroke-width="1.6" stroke-linecap="round"><path d="M4 42 C4 20 12 6 34 4"/><path d="M14 16 c-8 -2 -8 -10 -2 -10 s6 6 0 8"/><ellipse cx="26" cy="12" rx="6" ry="3" transform="rotate(-30 26 12)"/></svg>`;
-const popGrape = `<svg viewBox="0 0 44 52"><g class="glowP" fill="rgba(255,92,240,.2)" stroke="#ff5cf0" stroke-width="1.6"><path d="M22 2 C22 8 24 10 28 10" stroke="#7dff4f" fill="none"/><circle cx="22" cy="16" r="6"/><circle cx="14" cy="22" r="6"/><circle cx="30" cy="22" r="6"/><circle cx="22" cy="28" r="6"/><circle cx="16" cy="35" r="5.5"/><circle cx="28" cy="35" r="5.5"/><circle cx="22" cy="43" r="5"/></g></svg>`;
+const popGrape = bunchIcon([3, 4, 3, 2, 1], 3.6);
 
 const label = text => { const l = h('div', { class: 'label', html: grapeSVG() }); l.append(h('span', null, text)); l.insertAdjacentHTML('beforeend', grapeSVG()); return l; };
 const btn = (text, onclick, cls = '') => { const b = h('button', { class: 'btn ' + cls, onclick, html: grapeSVG('#7dff4f', 'glowG') }); b.append(h('span', null, text)); b.insertAdjacentHTML('beforeend', grapeSVG('#7dff4f', 'glowG')); return b; };

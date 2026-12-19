@@ -26,7 +26,7 @@ header.small .l3,header.small .emblem{display:none}
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:300;letter-spacing:.06em;margin:12px 0 4px;gap:8px}
 .meta em{font-style:normal;color:var(--greenSoft)}
 .label{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--pinkSoft);margin:18px 0 8px;text-shadow:0 0 6px rgba(255,92,240,.6);text-align:center}
-.label svg{width:14px;height:18px;flex:0 0 auto}
+.label svg{width:16px;height:18px;flex:0 0 auto}
 .panel{background:var(--plum);border:1px solid var(--line);padding:14px;margin-top:10px}
 .center{text-align:center}
 .big{font-family:'Monoton';font-size:26px;color:var(--pinkSoft);text-shadow:0 0 8px var(--pink);line-height:1.2}
@@ -174,3 +174,9 @@ ins{text-decoration:none;color:var(--pinkSoft);text-shadow:0 0 8px var(--pink);f
 .dbgbar .chip{text-transform:none}
 .dbgbar .chip.needs{border-color:#ffcf5c;color:#ffe7a8}
 .dbgbar .chip.on{border-color:var(--green);color:var(--greenSoft);box-shadow:0 0 8px rgba(125,255,79,.5)}
+
+/* let neon glows spread past the icon's box instead of being clipped square */
+svg{overflow:visible}
+.btn svg{width:17px;height:19px}
+.votebtn svg{width:19px;height:21px}
+.sign svg{width:20px;height:22px}
