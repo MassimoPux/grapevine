@@ -6,56 +6,1334 @@
       "category": "mystery",
       "difficulty": "medium",
       "text": "At 7:45 on Thursday evening, a man in a green jacket entered the Riverside Hotel carrying a brown suitcase. He left it beneath the reception desk before departing in a silver taxi.",
-      "details": [["7:45", "seven forty-five", "quarter to eight"], ["Thursday"], ["evening", "night"], ["man", "guy"], ["green"], ["jacket", "coat"], ["Riverside"], ["hotel"], ["brown"], ["suitcase", "case"], ["reception desk", "reception", "front desk"], ["silver"], ["taxi", "cab"]]
+      "details": [
+        [
+          "7:45",
+          "seven forty-five",
+          "quarter to eight"
+        ],
+        [
+          "Thursday"
+        ],
+        [
+          "evening",
+          "night"
+        ],
+        [
+          "man",
+          "guy"
+        ],
+        [
+          "green"
+        ],
+        [
+          "jacket",
+          "coat"
+        ],
+        [
+          "Riverside"
+        ],
+        [
+          "hotel"
+        ],
+        [
+          "brown"
+        ],
+        [
+          "suitcase",
+          "case"
+        ],
+        [
+          "reception desk",
+          "reception",
+          "front desk"
+        ],
+        [
+          "silver"
+        ],
+        [
+          "taxi",
+          "cab"
+        ]
+      ]
     },
     {
       "id": "mystery-02",
       "category": "mystery",
       "difficulty": "medium",
       "text": "Just after midnight, an old woman with a red umbrella knocked three times on the lighthouse door and slipped a sealed envelope under it.",
-      "details": [["midnight"], ["old", "elderly"], ["woman", "lady"], ["red"], ["umbrella"], ["three", "3"], ["lighthouse"], ["sealed"], ["envelope", "letter"]]
+      "details": [
+        [
+          "midnight"
+        ],
+        [
+          "old",
+          "elderly"
+        ],
+        [
+          "woman",
+          "lady"
+        ],
+        [
+          "red"
+        ],
+        [
+          "umbrella"
+        ],
+        [
+          "three",
+          "3"
+        ],
+        [
+          "lighthouse"
+        ],
+        [
+          "sealed"
+        ],
+        [
+          "envelope",
+          "letter"
+        ]
+      ]
     },
     {
       "id": "absurd-01",
       "category": "absurd",
       "difficulty": "easy",
       "text": "A goat wearing a top hat won the village spelling bee by spelling the word marmalade backwards.",
-      "details": [["goat"], ["top hat", "hat"], ["village"], ["spelling bee"], ["marmalade"], ["backwards", "backward"]]
+      "details": [
+        [
+          "goat"
+        ],
+        [
+          "top hat",
+          "hat"
+        ],
+        [
+          "village"
+        ],
+        [
+          "spelling bee"
+        ],
+        [
+          "marmalade"
+        ],
+        [
+          "backwards",
+          "backward"
+        ]
+      ]
     },
     {
       "id": "absurd-02",
       "category": "absurd",
       "difficulty": "medium",
       "text": "Every Tuesday, Gary the plumber sings opera to his fourteen cactuses while riding a unicycle around the kitchen.",
-      "details": [["Tuesday"], ["Gary"], ["plumber"], ["opera"], ["fourteen", "14"], ["cactuses", "cacti", "cactus"], ["unicycle"], ["kitchen"]]
+      "details": [
+        [
+          "Tuesday"
+        ],
+        [
+          "Gary"
+        ],
+        [
+          "plumber"
+        ],
+        [
+          "opera"
+        ],
+        [
+          "fourteen",
+          "14"
+        ],
+        [
+          "cactuses",
+          "cacti",
+          "cactus"
+        ],
+        [
+          "unicycle"
+        ],
+        [
+          "kitchen"
+        ]
+      ]
     },
     {
       "id": "everyday-01",
       "category": "everyday",
       "difficulty": "easy",
       "text": "Sarah bought six oranges and a loaf of sourdough at the Saturday market, then missed the 10:15 bus home.",
-      "details": [["Sarah"], ["six", "6"], ["oranges"], ["loaf", "bread"], ["sourdough"], ["Saturday"], ["market"], ["10:15", "ten fifteen", "quarter past ten"], ["bus"]]
+      "details": [
+        [
+          "Sarah"
+        ],
+        [
+          "six",
+          "6"
+        ],
+        [
+          "oranges"
+        ],
+        [
+          "loaf",
+          "bread"
+        ],
+        [
+          "sourdough"
+        ],
+        [
+          "Saturday"
+        ],
+        [
+          "market"
+        ],
+        [
+          "10:15",
+          "ten fifteen",
+          "quarter past ten"
+        ],
+        [
+          "bus"
+        ]
+      ]
     },
     {
       "id": "everyday-02",
       "category": "everyday",
       "difficulty": "hard",
       "text": "On the second floor of the library, two students argued about a blue notebook while the librarian, Mr Patel, quietly stamped forty overdue books.",
-      "details": [["second", "2nd"], ["floor"], ["library"], ["two", "2"], ["students"], ["blue"], ["notebook"], ["librarian"], ["Patel"], ["forty", "40"], ["overdue"], ["books"]]
+      "details": [
+        [
+          "second",
+          "2nd"
+        ],
+        [
+          "floor"
+        ],
+        [
+          "library"
+        ],
+        [
+          "two",
+          "2"
+        ],
+        [
+          "students"
+        ],
+        [
+          "blue"
+        ],
+        [
+          "notebook"
+        ],
+        [
+          "librarian"
+        ],
+        [
+          "Patel"
+        ],
+        [
+          "forty",
+          "40"
+        ],
+        [
+          "overdue"
+        ],
+        [
+          "books"
+        ]
+      ]
     },
     {
       "id": "fantasy-01",
       "category": "fantasy",
       "difficulty": "medium",
       "text": "A young dragon with golden scales stole a crown from the dwarf king and hid it inside a frozen waterfall in the northern mountains.",
-      "details": [["young"], ["dragon"], ["golden", "gold"], ["scales"], ["crown"], ["dwarf"], ["king"], ["frozen", "icy"], ["waterfall"], ["northern", "north"], ["mountains"]]
+      "details": [
+        [
+          "young"
+        ],
+        [
+          "dragon"
+        ],
+        [
+          "golden",
+          "gold"
+        ],
+        [
+          "scales"
+        ],
+        [
+          "crown"
+        ],
+        [
+          "dwarf"
+        ],
+        [
+          "king"
+        ],
+        [
+          "frozen",
+          "icy"
+        ],
+        [
+          "waterfall"
+        ],
+        [
+          "northern",
+          "north"
+        ],
+        [
+          "mountains"
+        ]
+      ]
     },
     {
       "id": "fantasy-02",
       "category": "fantasy",
       "difficulty": "easy",
       "text": "The wizard Orla turned her noisy neighbour into a purple frog during the full moon festival.",
-      "details": [["wizard", "witch"], ["Orla"], ["neighbour", "neighbor"], ["purple"], ["frog"], ["full moon"], ["festival"]]
+      "details": [
+        [
+          "wizard",
+          "witch"
+        ],
+        [
+          "Orla"
+        ],
+        [
+          "neighbour",
+          "neighbor"
+        ],
+        [
+          "purple"
+        ],
+        [
+          "frog"
+        ],
+        [
+          "full moon"
+        ],
+        [
+          "festival"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-03",
+      "category": "mystery",
+      "difficulty": "medium",
+      "text": "At dawn on Sunday, a fisherman found a locked wooden chest tangled in his nets, with the initials R.K. carved into the lid.",
+      "details": [
+        [
+          "dawn",
+          "sunrise",
+          "early morning"
+        ],
+        [
+          "Sunday"
+        ],
+        [
+          "fisherman"
+        ],
+        [
+          "locked"
+        ],
+        [
+          "wooden"
+        ],
+        [
+          "chest",
+          "box",
+          "trunk"
+        ],
+        [
+          "nets",
+          "net"
+        ],
+        [
+          "R.K.",
+          "RK",
+          "R K"
+        ],
+        [
+          "carved"
+        ],
+        [
+          "lid"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-04",
+      "category": "mystery",
+      "difficulty": "medium",
+      "text": "A woman in a yellow raincoat bought a single train ticket to Brighton, paid with a fifty-pound note, and left without her change.",
+      "details": [
+        [
+          "woman",
+          "lady"
+        ],
+        [
+          "yellow"
+        ],
+        [
+          "raincoat",
+          "coat"
+        ],
+        [
+          "single"
+        ],
+        [
+          "train"
+        ],
+        [
+          "ticket"
+        ],
+        [
+          "Brighton"
+        ],
+        [
+          "fifty",
+          "50"
+        ],
+        [
+          "note"
+        ],
+        [
+          "change"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-05",
+      "category": "mystery",
+      "difficulty": "easy",
+      "text": "Someone turned off every light in the museum at 9:30, and when they came back on, the silver statue of an owl was facing the wall.",
+      "details": [
+        [
+          "lights",
+          "light"
+        ],
+        [
+          "museum"
+        ],
+        [
+          "9:30",
+          "nine thirty",
+          "half past nine"
+        ],
+        [
+          "silver"
+        ],
+        [
+          "statue"
+        ],
+        [
+          "owl"
+        ],
+        [
+          "wall"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-06",
+      "category": "mystery",
+      "difficulty": "medium",
+      "text": "Detective Hale noticed three wet footprints leading from the back door to the piano, but only two leading away.",
+      "details": [
+        [
+          "detective"
+        ],
+        [
+          "Hale"
+        ],
+        [
+          "three",
+          "3"
+        ],
+        [
+          "wet"
+        ],
+        [
+          "footprints",
+          "footprint"
+        ],
+        [
+          "back door"
+        ],
+        [
+          "piano"
+        ],
+        [
+          "two",
+          "2"
+        ],
+        [
+          "away"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-07",
+      "category": "mystery",
+      "difficulty": "medium",
+      "text": "On the night of the storm, the chef at the Golden Anchor received a phone call, dropped his knife, and ran out through the kitchen door.",
+      "details": [
+        [
+          "night"
+        ],
+        [
+          "storm"
+        ],
+        [
+          "chef",
+          "cook"
+        ],
+        [
+          "Golden Anchor",
+          "Golden"
+        ],
+        [
+          "phone call",
+          "phone",
+          "call"
+        ],
+        [
+          "dropped"
+        ],
+        [
+          "knife"
+        ],
+        [
+          "ran"
+        ],
+        [
+          "kitchen"
+        ]
+      ]
+    },
+    {
+      "id": "mystery-08",
+      "category": "mystery",
+      "difficulty": "hard",
+      "text": "Two men in grey suits met at platform 6 at 11:20, swapped identical black briefcases, and boarded trains heading in opposite directions.",
+      "details": [
+        [
+          "two",
+          "2"
+        ],
+        [
+          "men"
+        ],
+        [
+          "grey",
+          "gray"
+        ],
+        [
+          "suits",
+          "suit"
+        ],
+        [
+          "platform"
+        ],
+        [
+          "6",
+          "six"
+        ],
+        [
+          "11:20",
+          "eleven twenty"
+        ],
+        [
+          "swapped",
+          "exchanged",
+          "switched"
+        ],
+        [
+          "identical",
+          "matching",
+          "same"
+        ],
+        [
+          "black"
+        ],
+        [
+          "briefcases",
+          "briefcase"
+        ],
+        [
+          "trains",
+          "train"
+        ],
+        [
+          "opposite"
+        ]
+      ]
+    },
+    {
+      "id": "absurd-03",
+      "category": "absurd",
+      "difficulty": "easy",
+      "text": "A pigeon named Doris has been elected mayor of a small town after promising free breadcrumbs every Friday.",
+      "details": [
+        [
+          "pigeon"
+        ],
+        [
+          "Doris"
+        ],
+        [
+          "elected"
+        ],
+        [
+          "mayor"
+        ],
+        [
+          "small"
+        ],
+        [
+          "town"
+        ],
+        [
+          "free"
+        ],
+        [
+          "breadcrumbs",
+          "bread crumbs",
+          "bread"
+        ],
+        [
+          "Friday"
+        ]
+      ]
+    },
+    {
+      "id": "absurd-04",
+      "category": "absurd",
+      "difficulty": "easy",
+      "text": "Uncle Bernard accidentally glued forty rubber ducks to the ceiling of his bathroom and now refuses to take them down.",
+      "details": [
+        [
+          "uncle"
+        ],
+        [
+          "Bernard"
+        ],
+        [
+          "accidentally",
+          "by accident"
+        ],
+        [
+          "glued"
+        ],
+        [
+          "forty",
+          "40"
+        ],
+        [
+          "rubber"
+        ],
+        [
+          "ducks",
+          "duck"
+        ],
+        [
+          "ceiling"
+        ],
+        [
+          "bathroom"
+        ],
+        [
+          "refuses",
+          "won't",
+          "refused"
+        ]
+      ]
+    },
+    {
+      "id": "absurd-05",
+      "category": "absurd",
+      "difficulty": "medium",
+      "text": "A penguin in a tiny waistcoat walked into the bank and asked to open a savings account for his collection of shiny pebbles.",
+      "details": [
+        [
+          "penguin"
+        ],
+        [
+          "tiny",
+          "small",
+          "little"
+        ],
+        [
+          "waistcoat",
+          "vest"
+        ],
+        [
+          "bank"
+        ],
+        [
+          "savings"
+        ],
+        [
+          "account"
+        ],
+        [
+          "collection"
+        ],
+        [
+          "shiny"
+        ],
+        [
+          "pebbles",
+          "stones",
+          "rocks"
+        ]
+      ]
+    },
+    {
+      "id": "absurd-06",
+      "category": "absurd",
+      "difficulty": "medium",
+      "text": "During the school talent show, a nervous boy juggled seven pineapples while his grandmother played the bagpipes.",
+      "details": [
+        [
+          "school"
+        ],
+        [
+          "talent show"
+        ],
+        [
+          "nervous"
+        ],
+        [
+          "boy"
+        ],
+        [
+          "juggled",
+          "juggling"
+        ],
+        [
+          "seven",
+          "7"
+        ],
+        [
+          "pineapples",
+          "pineapple"
+        ],
+        [
+          "grandmother",
+          "grandma",
+          "nan",
+          "nana"
+        ],
+        [
+          "bagpipes"
+        ]
+      ]
+    },
+    {
+      "id": "absurd-07",
+      "category": "absurd",
+      "difficulty": "medium",
+      "text": "The town's oldest tortoise, Clive, finished the annual marathon in third place after the other runners stopped to argue about sandwiches.",
+      "details": [
+        [
+          "oldest"
+        ],
+        [
+          "tortoise",
+          "turtle"
+        ],
+        [
+          "Clive"
+        ],
+        [
+          "annual",
+          "yearly"
+        ],
+        [
+          "marathon",
+          "race"
+        ],
+        [
+          "third",
+          "3rd"
+        ],
+        [
+          "runners"
+        ],
+        [
+          "argue",
+          "argued",
+          "arguing"
+        ],
+        [
+          "sandwiches",
+          "sandwich"
+        ]
+      ]
+    },
+    {
+      "id": "absurd-08",
+      "category": "absurd",
+      "difficulty": "hard",
+      "text": "Every full moon, a retired dentist named Pauline rides her pink lawnmower to the beach and reads poetry to the seagulls.",
+      "details": [
+        [
+          "full moon"
+        ],
+        [
+          "retired"
+        ],
+        [
+          "dentist"
+        ],
+        [
+          "Pauline"
+        ],
+        [
+          "rides",
+          "drives"
+        ],
+        [
+          "pink"
+        ],
+        [
+          "lawnmower",
+          "lawn mower",
+          "mower"
+        ],
+        [
+          "beach"
+        ],
+        [
+          "poetry",
+          "poems",
+          "poem"
+        ],
+        [
+          "seagulls",
+          "gulls"
+        ]
+      ]
+    },
+    {
+      "id": "everyday-03",
+      "category": "everyday",
+      "difficulty": "easy",
+      "text": "Tom left his blue umbrella on the number 42 bus and had to walk the last three blocks to work in the rain.",
+      "details": [
+        [
+          "Tom"
+        ],
+        [
+          "blue"
+        ],
+        [
+          "umbrella"
+        ],
+        [
+          "42",
+          "forty-two",
+          "forty two"
+        ],
+        [
+          "bus"
+        ],
+        [
+          "walk",
+          "walked"
+        ],
+        [
+          "three",
+          "3"
+        ],
+        [
+          "blocks"
+        ],
+        [
+          "work"
+        ],
+        [
+          "rain"
+        ]
+      ]
+    },
+    {
+      "id": "everyday-04",
+      "category": "everyday",
+      "difficulty": "easy",
+      "text": "At the café on the corner, Priya ordered two flat whites and a banana muffin, then realised she'd forgotten her wallet.",
+      "details": [
+        [
+          "café",
+          "cafe"
+        ],
+        [
+          "corner"
+        ],
+        [
+          "Priya"
+        ],
+        [
+          "two",
+          "2"
+        ],
+        [
+          "flat whites",
+          "flat white"
+        ],
+        [
+          "banana"
+        ],
+        [
+          "muffin"
+        ],
+        [
+          "forgotten",
+          "forgot"
+        ],
+        [
+          "wallet",
+          "purse"
+        ]
+      ]
+    },
+    {
+      "id": "everyday-05",
+      "category": "everyday",
+      "difficulty": "medium",
+      "text": "The neighbours held a barbecue on Saturday afternoon, but the sausages burnt when Dave got distracted by the cricket.",
+      "details": [
+        [
+          "neighbours",
+          "neighbors"
+        ],
+        [
+          "barbecue",
+          "bbq"
+        ],
+        [
+          "Saturday"
+        ],
+        [
+          "afternoon"
+        ],
+        [
+          "sausages",
+          "sausage"
+        ],
+        [
+          "burnt",
+          "burned"
+        ],
+        [
+          "Dave"
+        ],
+        [
+          "distracted"
+        ],
+        [
+          "cricket"
+        ]
+      ]
+    },
+    {
+      "id": "everyday-06",
+      "category": "everyday",
+      "difficulty": "medium",
+      "text": "Emma's grey cat knocked a vase of sunflowers off the windowsill at 6 am, waking up the whole house.",
+      "details": [
+        [
+          "Emma"
+        ],
+        [
+          "grey",
+          "gray"
+        ],
+        [
+          "cat"
+        ],
+        [
+          "knocked"
+        ],
+        [
+          "vase"
+        ],
+        [
+          "sunflowers",
+          "sunflower"
+        ],
+        [
+          "windowsill",
+          "window sill",
+          "window"
+        ],
+        [
+          "6",
+          "six"
+        ],
+        [
+          "house"
+        ]
+      ]
+    },
+    {
+      "id": "everyday-07",
+      "category": "everyday",
+      "difficulty": "medium",
+      "text": "On Wednesday, Mr and Mrs Lee painted their front door green, then argued for an hour about whether it should have been red.",
+      "details": [
+        [
+          "Wednesday"
+        ],
+        [
+          "Lee"
+        ],
+        [
+          "painted"
+        ],
+        [
+          "front door",
+          "door"
+        ],
+        [
+          "green"
+        ],
+        [
+          "argued"
+        ],
+        [
+          "hour"
+        ],
+        [
+          "red"
+        ]
+      ]
+    },
+    {
+      "id": "everyday-08",
+      "category": "everyday",
+      "difficulty": "hard",
+      "text": "Jake, Jack and Jess shared a taxi to the airport at 4:50, but Jess left her passport on the back seat of the second taxi.",
+      "details": [
+        [
+          "Jake"
+        ],
+        [
+          "Jack"
+        ],
+        [
+          "Jess"
+        ],
+        [
+          "shared"
+        ],
+        [
+          "taxi",
+          "cab"
+        ],
+        [
+          "airport"
+        ],
+        [
+          "4:50",
+          "four fifty",
+          "ten to five"
+        ],
+        [
+          "passport"
+        ],
+        [
+          "back seat"
+        ],
+        [
+          "second",
+          "2nd"
+        ]
+      ]
+    },
+    {
+      "id": "fantasy-03",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "text": "A tiny fairy with copper wings has been living inside the old grandfather clock, fixing it every night in exchange for honey.",
+      "details": [
+        [
+          "tiny",
+          "small",
+          "little"
+        ],
+        [
+          "fairy"
+        ],
+        [
+          "copper"
+        ],
+        [
+          "wings"
+        ],
+        [
+          "old"
+        ],
+        [
+          "grandfather clock",
+          "clock"
+        ],
+        [
+          "fixing",
+          "fixes",
+          "repairing"
+        ],
+        [
+          "night"
+        ],
+        [
+          "honey"
+        ]
+      ]
+    },
+    {
+      "id": "fantasy-04",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "text": "The knight Sir Aldric lost his enchanted sword in a swamp and had to borrow a wooden spoon from a passing troll.",
+      "details": [
+        [
+          "knight",
+          "Sir"
+        ],
+        [
+          "Aldric"
+        ],
+        [
+          "lost"
+        ],
+        [
+          "enchanted",
+          "magic",
+          "magical"
+        ],
+        [
+          "sword"
+        ],
+        [
+          "swamp",
+          "bog",
+          "marsh"
+        ],
+        [
+          "borrow",
+          "borrowed"
+        ],
+        [
+          "wooden"
+        ],
+        [
+          "spoon"
+        ],
+        [
+          "troll"
+        ]
+      ]
+    },
+    {
+      "id": "fantasy-05",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "text": "Deep beneath the castle, a sleeping giant snores so loudly that the queen's teacups rattle every morning at seven.",
+      "details": [
+        [
+          "beneath",
+          "under",
+          "below"
+        ],
+        [
+          "castle"
+        ],
+        [
+          "sleeping",
+          "asleep"
+        ],
+        [
+          "giant"
+        ],
+        [
+          "snores",
+          "snoring"
+        ],
+        [
+          "queen"
+        ],
+        [
+          "teacups",
+          "teacup",
+          "cups"
+        ],
+        [
+          "rattle",
+          "rattling",
+          "shake"
+        ],
+        [
+          "morning"
+        ],
+        [
+          "seven",
+          "7"
+        ]
+      ]
+    },
+    {
+      "id": "fantasy-06",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "text": "A unicorn with a chipped horn guards the silver bridge and asks every traveller to solve three riddles before crossing.",
+      "details": [
+        [
+          "unicorn"
+        ],
+        [
+          "chipped",
+          "broken",
+          "cracked"
+        ],
+        [
+          "horn"
+        ],
+        [
+          "guards"
+        ],
+        [
+          "silver"
+        ],
+        [
+          "bridge"
+        ],
+        [
+          "traveller",
+          "traveler",
+          "travellers",
+          "travelers"
+        ],
+        [
+          "three",
+          "3"
+        ],
+        [
+          "riddles",
+          "riddle"
+        ]
+      ]
+    },
+    {
+      "id": "fantasy-07",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "text": "The sea witch Morwen traded her voice to a mermaid for a jar of starlight and a map of the sunken city.",
+      "details": [
+        [
+          "sea"
+        ],
+        [
+          "witch"
+        ],
+        [
+          "Morwen"
+        ],
+        [
+          "traded",
+          "swapped",
+          "exchanged"
+        ],
+        [
+          "voice"
+        ],
+        [
+          "mermaid"
+        ],
+        [
+          "jar"
+        ],
+        [
+          "starlight"
+        ],
+        [
+          "map"
+        ],
+        [
+          "sunken"
+        ],
+        [
+          "city"
+        ]
+      ]
+    },
+    {
+      "id": "fantasy-08",
+      "category": "fantasy",
+      "difficulty": "hard",
+      "text": "Three elves, Fen, Finn and Fenna, stole two golden apples and one silver pear from the orchard of the eastern dwarf lord.",
+      "details": [
+        [
+          "three",
+          "3"
+        ],
+        [
+          "elves",
+          "elf"
+        ],
+        [
+          "Fen"
+        ],
+        [
+          "Finn"
+        ],
+        [
+          "Fenna"
+        ],
+        [
+          "stole"
+        ],
+        [
+          "two",
+          "2"
+        ],
+        [
+          "golden",
+          "gold"
+        ],
+        [
+          "apples",
+          "apple"
+        ],
+        [
+          "one",
+          "1"
+        ],
+        [
+          "silver"
+        ],
+        [
+          "pear"
+        ],
+        [
+          "orchard"
+        ],
+        [
+          "eastern",
+          "east"
+        ],
+        [
+          "dwarf"
+        ],
+        [
+          "lord"
+        ]
+      ]
     }
   ]
 }
