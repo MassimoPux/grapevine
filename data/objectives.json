@@ -1,23 +1,159 @@
 {
-  "_readme": "Mole objectives. The Mole is offered 3 at random. skipIf (optional): if the Mole's incoming message already contains any of these words, the objective isn't offered (it's probably already done). The host judges whether it was achieved, so wording can be loose.",
+  "_readme": "Mole objectives. The Mole is offered 3 at random from those that fit their incoming message. skipIf (optional): words meaning it's probably already done, so it isn't offered. needs (optional): what the message must contain for the objective to make sense — any of: number, colour, gendered, time (see lib/needs.js). The host judges whether it was achieved, so wording can be loose.",
   "objectives": [
-    { "id": "colour-red", "type": "change", "text": "Make something in the story red.", "skipIf": ["red", "crimson", "scarlet"] },
-    { "id": "colour-blue", "type": "change", "text": "Make something in the story blue.", "skipIf": ["blue"] },
-    { "id": "gender", "type": "change", "text": "Change the gender of a person in the story.", "skipIf": [] },
-    { "id": "hospital", "type": "change", "text": "Move the story to a hospital.", "skipIf": ["hospital"] },
-    { "id": "morning", "type": "change", "text": "Make the story happen in the morning.", "skipIf": ["morning", "dawn", "sunrise", "am "] },
-    { "id": "number-up", "type": "change", "text": "Make any number in the story bigger.", "skipIf": [] },
-    { "id": "animal", "type": "introduce", "text": "Introduce an animal.", "skipIf": [] },
-    { "id": "second-person", "type": "introduce", "text": "Introduce an extra person.", "skipIf": [] },
-    { "id": "fire", "type": "introduce", "text": "Make the story involve a fire.", "skipIf": ["fire", "flame", "burn"] },
-    { "id": "name-kevin", "type": "introduce", "text": "Make sure someone is named Kevin.", "skipIf": ["kevin"] },
-    { "id": "food", "type": "introduce", "text": "Introduce a food.", "skipIf": [] },
-    { "id": "no-time", "type": "remove", "text": "Make sure the final message has no specific time or day.", "skipIf": [] },
-    { "id": "no-colours", "type": "remove", "text": "Remove every colour from the message.", "skipIf": [] },
-    { "id": "no-numbers", "type": "remove", "text": "Remove every number from the message.", "skipIf": [] },
-    { "id": "robbery", "type": "outcome", "text": "Make the final message describe a robbery.", "skipIf": ["robbery", "rob", "stole", "steal", "thief"] },
-    { "id": "suspicious", "type": "outcome", "text": "Make someone in the story seem suspicious.", "skipIf": ["suspicious"] },
-    { "id": "outdoors", "type": "outcome", "text": "Make the story take place outdoors.", "skipIf": [] },
-    { "id": "romance", "type": "outcome", "text": "Make the story about a romance.", "skipIf": ["love", "kiss", "date"] }
+    {
+      "id": "colour-red",
+      "type": "change",
+      "text": "Make something in the story red.",
+      "skipIf": [
+        "red",
+        "crimson",
+        "scarlet"
+      ]
+    },
+    {
+      "id": "colour-blue",
+      "type": "change",
+      "text": "Make something in the story blue.",
+      "skipIf": [
+        "blue"
+      ]
+    },
+    {
+      "id": "gender",
+      "type": "change",
+      "text": "Change the gender of a person in the story.",
+      "skipIf": [],
+      "needs": [
+        "gendered"
+      ]
+    },
+    {
+      "id": "hospital",
+      "type": "change",
+      "text": "Move the story to a hospital.",
+      "skipIf": [
+        "hospital"
+      ]
+    },
+    {
+      "id": "morning",
+      "type": "change",
+      "text": "Make the story happen in the morning.",
+      "skipIf": [
+        "morning",
+        "dawn",
+        "sunrise",
+        "am "
+      ]
+    },
+    {
+      "id": "number-up",
+      "type": "change",
+      "text": "Make any number in the story bigger.",
+      "skipIf": [],
+      "needs": [
+        "number"
+      ]
+    },
+    {
+      "id": "animal",
+      "type": "introduce",
+      "text": "Introduce an animal.",
+      "skipIf": []
+    },
+    {
+      "id": "second-person",
+      "type": "introduce",
+      "text": "Introduce an extra person.",
+      "skipIf": []
+    },
+    {
+      "id": "fire",
+      "type": "introduce",
+      "text": "Make the story involve a fire.",
+      "skipIf": [
+        "fire",
+        "flame",
+        "burn"
+      ]
+    },
+    {
+      "id": "name-kevin",
+      "type": "introduce",
+      "text": "Make sure someone is named Kevin.",
+      "skipIf": [
+        "kevin"
+      ]
+    },
+    {
+      "id": "food",
+      "type": "introduce",
+      "text": "Introduce a food.",
+      "skipIf": []
+    },
+    {
+      "id": "no-time",
+      "type": "remove",
+      "text": "Make sure the final message has no specific time or day.",
+      "skipIf": [],
+      "needs": [
+        "time"
+      ]
+    },
+    {
+      "id": "no-colours",
+      "type": "remove",
+      "text": "Remove every colour from the message.",
+      "skipIf": [],
+      "needs": [
+        "colour"
+      ]
+    },
+    {
+      "id": "no-numbers",
+      "type": "remove",
+      "text": "Remove every number from the message.",
+      "skipIf": [],
+      "needs": [
+        "number"
+      ]
+    },
+    {
+      "id": "robbery",
+      "type": "outcome",
+      "text": "Make the final message describe a robbery.",
+      "skipIf": [
+        "robbery",
+        "rob",
+        "stole",
+        "steal",
+        "thief"
+      ]
+    },
+    {
+      "id": "suspicious",
+      "type": "outcome",
+      "text": "Make someone in the story seem suspicious.",
+      "skipIf": [
+        "suspicious"
+      ]
+    },
+    {
+      "id": "outdoors",
+      "type": "outcome",
+      "text": "Make the story take place outdoors.",
+      "skipIf": []
+    },
+    {
+      "id": "romance",
+      "type": "outcome",
+      "text": "Make the story about a romance.",
+      "skipIf": [
+        "love",
+        "kiss",
+        "date"
+      ]
+    }
   ]
 }
