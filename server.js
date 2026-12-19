@@ -80,7 +80,9 @@ function viewFor(room, pid) {
     settings: room.settings,
     categories: CATEGORIES,
     serverNow: Date.now(),
-    players: playerList(room).map(p => ({ id: p.id, name: p.name, connected: p.connected, isBot: p.isBot, score: p.score })),
+    players: playerList(room).map(p => ({ id: p.id, name: p.name, connected: p.connected, isBot: p.isBot, score: p.score,
+      // mini-game bests are hidden during transmission so score changes can't reveal whose turn it is
+      miniBest: room.phase === 'transmit' ? undefined : p.miniBest })),
   };
   if (!r) return v;
 
@@ -407,7 +409,7 @@ function botRewrite(text) {
 
 // ---------- room management ----------
 function makePlayer(name, isBot = false) {
-  return { id: id(), name, isBot, connected: isBot, socketId: null, score: 0, moleCount: 0, joinedAt: Date.now() + Math.random() };
+  return { id: id(), name, isBot, connected: isBot, socketId: null, score: 0, moleCount: 0, miniBest: 0, joinedAt: Date.now() + Math.random() };
 }
 function uniqueName(room, name) {
   name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 16) || 'Guest';
@@ -550,6 +552,13 @@ io.on('connection', socket => {
 
   socket.on('skipToVote', () => { if (isHost()) startVote(room); });
   socket.on('vote', t => { if (room && me) castVote(room, actor(), t); });
+  socket.on('miniScore', n => {
+    if (!room || !me) return;
+    n = clampInt(n, 0, 500, 0);
+    if (n <= me.miniBest) return;
+    me.miniBest = n;
+    if (room.phase !== 'transmit') broadcast(room);
+  });
   socket.on('debugAs', pid => {
     if (!isHost() || !room.settings.debug) return;
     const p = room.players.get(pid);

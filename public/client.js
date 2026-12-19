@@ -59,7 +59,6 @@ const bunchSVG = dead => dead
   ? bunchIcon([3, 2, 1], 3.2, { cls: 'bunch', stroke: '#6a5a5a', fill: 'none', stem: '#55553f', glow: '', shine: false })
   : bunchIcon([3, 2, 1], 3.2, { cls: 'bunch' });
 const tendril = cls => `<svg class="tendril ${cls} glowG" viewBox="0 0 46 46" fill="none" stroke="#7dff4f" stroke-width="1.6" stroke-linecap="round"><path d="M4 42 C4 20 12 6 34 4"/><path d="M14 16 c-8 -2 -8 -10 -2 -10 s6 6 0 8"/><ellipse cx="26" cy="12" rx="6" ry="3" transform="rotate(-30 26 12)"/></svg>`;
-const popGrape = bunchIcon([3, 4, 3, 2, 1], 3.6);
 
 const label = text => { const l = h('div', { class: 'label', html: grapeSVG() }); l.append(h('span', null, text)); l.insertAdjacentHTML('beforeend', grapeSVG()); return l; };
 const btn = (text, onclick, cls = '') => { const b = h('button', { class: 'btn ' + cls, onclick, html: grapeSVG('#7dff4f', 'glowG') }); b.append(h('span', null, text)); b.insertAdjacentHTML('beforeend', grapeSVG('#7dff4f', 'glowG')); return b; };
@@ -184,7 +183,7 @@ screens.lobby = () => {
     h('p', { class: 'sub center' }, 'Lobby code'),
     h('div', { class: 'code' }, ''),
     h('div', { class: 'row', style: 'margin-top:4px' }, btn('Invite', share, 'ghost'), btn('Leave', () => { socket.emit('leave'); clearSession(); S = null; render(); }, 'ghost')),
-    label('Guests'), list,
+    label('Guests'), list, h('div', { class: 'miniLobby' }),
     h('div', { class: 'hostOnly' }, btn('Add a debug bot', () => socket.emit('addBot'), 'ghost')),
     label('House rules'), settingsBox,
     h('div', { class: 'hostOnly' }, startBtn),
@@ -192,6 +191,7 @@ screens.lobby = () => {
 
   return { el, update() {
     el.querySelector('.code').textContent = S.code;
+    el.querySelector('.miniLobby').replaceChildren(miniBoard() || '');
     list.replaceChildren(...S.players.map(p => h('li', { class: p.connected ? '' : 'off' },
       h('span', { class: 'nm' }, p.name + (p.id === S.you.id ? ' (you)' : '')),
       p.id === S.hostId ? h('span', { class: 'tag' }, 'host') : null,
@@ -222,33 +222,117 @@ function moleBanner(objective) {
       : 'When the message reaches you, you\u2019ll choose a secret objective. Twist the message without getting caught.'));
 }
 
-screens.wait = () => {
-  // Waiting mini-game: Grape Pop. Purely for fun; nothing here affects the game.
-  const area = h('div', { class: 'pop' });
-  const hud = h('div', { class: 'hud' }, h('span', null, 'GRAPE POP'), h('span', { class: 's' }, ''));
-  area.append(hud);
-  let score = 0, best = +localStorage.getItem('gv_pop') || 0;
-  const setHud = () => hud.querySelector('.s').textContent = `${score} · BEST ${best}`;
-  setHud();
-  const spawn = setInterval(() => {
-    const g = h('button', { class: 'g', html: popGrape, style: `left:${8 + Math.random() * 78}%;top:${18 + Math.random() * 62}%` });
-    g.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      if (g.classList.contains('popped')) return;
-      g.classList.add('popped'); score++; if (score > best) { best = score; localStorage.setItem('gv_pop', best); } setHud();
-      setTimeout(() => g.remove(), 250);
-    });
-    area.append(g);
-    setTimeout(() => g.isConnected && !g.classList.contains('popped') && g.remove(), 1100 + Math.random() * 500);
-  }, 650);
+// ---------- Neon Sequence: the waiting mini-game ----------
+// Watch the grapes light up, then repeat the pattern. It grows by one each round.
+const PADS = [
+  { stroke: '#ff5cf0', fill: 'rgba(255,92,240,.2)', tone: 523 },
+  { stroke: '#7dff4f', fill: 'rgba(125,255,79,.2)', tone: 659 },
+  { stroke: '#b57bff', fill: 'rgba(181,123,255,.2)', tone: 784 },
+  { stroke: '#ffcf5c', fill: 'rgba(255,207,92,.2)', tone: 988 },
+];
+let audioCtx = null;
+function beep(freq, ms = 180, type = 'sine') {
+  if (localStorage.getItem('gv_mute') === '1') return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + ms / 1000);
+    o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + ms / 1000 + 0.05);
+  } catch {}
+}
 
+function neonSequence() {
+  const timers = new Set();
+  const wait = (ms, fn) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); };
+  let seq = [], idx = 0, mode = 'idle';
+  let best = +localStorage.getItem('gv_seq_best') || 0;
+  if (best) socket.emit('miniScore', best);
+
+  const scoreEl = h('span'), bestEl = h('span');
+  const status = h('p', { class: 'seqstatus' });
+  const pads = PADS.map((p, i) => {
+    const b = h('button', { class: 'pad', style: `--c:${p.stroke}`, html: bunchIcon([3, 4, 3, 2, 1], 4.2, { stroke: p.stroke, fill: p.fill, glow: '' }) });
+    b.addEventListener('pointerdown', e => { e.preventDefault(); press(i); });
+    return b;
+  });
+  const startBtn = btn('Start', () => start());
+  const muteBtn = h('button', { class: 'mute', onclick: () => {
+    localStorage.setItem('gv_mute', localStorage.getItem('gv_mute') === '1' ? '0' : '1'); setMute();
+  } });
+  const setMute = () => muteBtn.textContent = localStorage.getItem('gv_mute') === '1' ? 'SOUND OFF' : 'SOUND ON';
+  setMute();
+  const board = h('div', { class: 'seqboard' }, ...pads);
+  const el = h('div', { class: 'seq' },
+    h('div', { class: 'seqhud' }, h('span', null, 'NEON SEQUENCE'), h('span', null, 'SCORE ', scoreEl, ' · BEST ', bestEl)),
+    board, status, startBtn, muteBtn);
+
+  const hud = () => { scoreEl.textContent = Math.max(0, seq.length - (mode === 'input' || mode === 'show' ? 1 : 0)); bestEl.textContent = best; };
+  const light = (i, ms) => {
+    pads[i].classList.add('lit'); beep(PADS[i].tone, ms);
+    wait(ms, () => pads[i].classList.remove('lit'));
+  };
+
+  function start() {
+    seq = []; startBtn.classList.add('hidden'); board.classList.remove('over');
+    next();
+  }
+  function next() {
+    seq.push(Math.floor(Math.random() * 4));
+    idx = 0; mode = 'show'; hud();
+    status.textContent = 'Watch…';
+    const on = Math.max(220, 520 - seq.length * 22), gap = Math.max(90, 180 - seq.length * 6);
+    seq.forEach((p, k) => wait(500 + k * (on + gap), () => light(p, on)));
+    wait(500 + seq.length * (on + gap), () => { mode = 'input'; status.textContent = 'Your turn — repeat it'; });
+  }
+  function press(i) {
+    if (mode !== 'input') return;
+    light(i, 160);
+    if (i !== seq[idx]) return over();
+    idx++;
+    if (idx === seq.length) {
+      mode = 'between';
+      status.textContent = 'Nice!';
+      hud(); scoreEl.textContent = seq.length;
+      if (seq.length > best) { best = seq.length; localStorage.setItem('gv_seq_best', best); socket.emit('miniScore', best); bestEl.textContent = best; }
+      wait(650, next);
+    }
+  }
+  function over() {
+    mode = 'over';
+    const score = seq.length - 1;
+    beep(150, 400, 'sawtooth');
+    board.classList.add('over');
+    status.textContent = score > 0 ? `Wrong grape! You reached ${score}.` : 'Wrong grape!';
+    startBtn.querySelector('span').textContent = 'Play again';
+    startBtn.classList.remove('hidden');
+    scoreEl.textContent = score;
+  }
+  status.textContent = 'Watch the grapes light up, then repeat the pattern.';
+  hud();
+  return { el, destroy: () => { timers.forEach(clearTimeout); timers.clear(); mode = 'idle'; } };
+}
+
+function miniBoard() {
+  const ps = (S.players || []).filter(p => p.miniBest > 0).sort((a, b) => b.miniBest - a.miniBest);
+  if (!ps.length) return null;
+  return h('div', null, label('Neon Sequence high scores'),
+    h('ul', { class: 'players' }, ps.map((p, i) => h('li', null,
+      h('span', { class: 'tag' }, '#' + (i + 1)), h('span', { class: 'nm' }, p.name + (p.id === S.you.id ? ' (you)' : '')),
+      h('span', { class: 'score' }, String(p.miniBest))))));
+}
+
+screens.wait = () => {
+  const game = neonSequence();
   const status = h('p', { class: 'sub center' });
   const meta = h('div');
   const banner = h('div');
   const el = h('div', null, meta, banner,
     h('div', { class: 'growing', html: `<svg viewBox="0 0 200 90" fill="none"><path class="glowG" d="M10 70 C50 20 80 90 110 45 S170 10 190 30" stroke="#7dff4f" stroke-width="2"/></svg>` }),
-    status, label('While you wait'), area);
-  return { el, destroy: () => clearInterval(spawn), update() {
+    status, label('While you wait'), game.el);
+  return { el, destroy: game.destroy, update() {
     const t = S.transmit;
     meta.replaceChildren(metaBar(t));
     banner.replaceChildren(t.isMole ? moleBanner(t.objective) : '');
@@ -406,6 +490,7 @@ function resultsScreen(final) {
           h('div', null, 'Details kept', h('strong', { class: p.bonus ? 'yes' : 'no' }, `${p.survived} / ${p.total}`))),
         h('div', { class: 'details' }, p.each.map(d => h('span', { class: d.survived ? 'ok' : '' }, d.label))),
         label(final ? 'Final leaderboard' : 'Leaderboard'), leaderboard(r.deltas),
+        miniBoard(),
         isHost() ? (final ? btn('Back to the lobby', () => socket.emit('backToLobby')) : btn('Next round', () => socket.emit('nextRound')))
           : h('p', { class: 'sub center' }, final ? 'Thanks for playing!' : 'Waiting for the host…'),
         label('The vine'), historyView(S.history)].filter(Boolean));
