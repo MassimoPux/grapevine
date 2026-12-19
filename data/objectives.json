@@ -1,5 +1,5 @@
 {
-  "_readme": "Mole objectives. The Mole is offered 3 at random from those that fit their incoming message. skipIf (optional): words meaning it's probably already done, so it isn't offered. needs (optional): what the message must contain for the objective to make sense — any of: number, colour, gendered, time (see lib/needs.js). The host judges whether it was achieved, so wording can be loose. hardOnly (optional): only offered when the lobby difficulty is set to hard.",
+  "_readme": "Mole objectives. The Mole is offered 3 at random from those that fit their incoming message. skipIf (optional): words meaning it's probably already done, so it isn't offered. needs (optional): what the message must contain for the objective to make sense — any of: number, colour, gendered, time, name, multiSentence (see lib/needs.js). The host judges whether it was achieved, so wording can be loose. hardOnly (optional): only offered when the lobby difficulty is set to hard.",
   "objectives": [
     {
       "id": "colour-red",
@@ -162,6 +162,226 @@
         "kiss",
         "date"
       ],
+      "hardOnly": true
+    },
+    {
+      "id": "change-location",
+      "type": "change",
+      "text": "Change where the story takes place."
+    },
+    {
+      "id": "change-colour",
+      "type": "change",
+      "text": "Change a colour to a different colour.",
+      "needs": [
+        "colour"
+      ]
+    },
+    {
+      "id": "number-down",
+      "type": "change",
+      "text": "Make any number in the story smaller.",
+      "needs": [
+        "number"
+      ]
+    },
+    {
+      "id": "change-time",
+      "type": "change",
+      "text": "Change the time or day.",
+      "needs": [
+        "time"
+      ]
+    },
+    {
+      "id": "change-job",
+      "type": "change",
+      "text": "Change a person's job."
+    },
+    {
+      "id": "change-name",
+      "type": "change",
+      "text": "Change someone's name.",
+      "needs": [
+        "name"
+      ]
+    },
+    {
+      "id": "swap-details",
+      "type": "change",
+      "text": "Swap two details around — who did what, or what was where."
+    },
+    {
+      "id": "size-flip",
+      "type": "change",
+      "text": "Make something big small, or something small big."
+    },
+    {
+      "id": "change-action",
+      "type": "change",
+      "text": "Change the main action (e.g. walked → ran)."
+    },
+    {
+      "id": "night",
+      "type": "change",
+      "text": "Make the story happen at night.",
+      "skipIf": [
+        "night",
+        "midnight",
+        "evening",
+        "dusk",
+        "tonight"
+      ]
+    },
+    {
+      "id": "change-object",
+      "type": "change",
+      "text": "Change one object into a different object."
+    },
+    {
+      "id": "weather",
+      "type": "change",
+      "text": "Change the weather, or add some.",
+      "skipIf": [
+        "storm",
+        "rain",
+        "snow",
+        "wind",
+        "sunny",
+        "fog"
+      ]
+    },
+    {
+      "id": "remove-name",
+      "type": "remove",
+      "text": "Remove a name from the story.",
+      "needs": [
+        "name"
+      ]
+    },
+    {
+      "id": "remove-location",
+      "type": "remove",
+      "text": "Remove where the story takes place."
+    },
+    {
+      "id": "one-sentence",
+      "type": "remove",
+      "text": "Cut the message down to one sentence.",
+      "needs": [
+        "multiSentence"
+      ]
+    },
+    {
+      "id": "remove-person",
+      "type": "remove",
+      "text": "Remove a person from the story."
+    },
+    {
+      "id": "vehicle",
+      "type": "introduce",
+      "text": "Introduce a vehicle.",
+      "skipIf": [
+        "taxi",
+        "cab",
+        "bus",
+        "car",
+        "train",
+        "truck",
+        "bike",
+        "unicycle",
+        "lawnmower",
+        "boat",
+        "ship"
+      ],
+      "hardOnly": true
+    },
+    {
+      "id": "weapon",
+      "type": "introduce",
+      "text": "Introduce a weapon.",
+      "skipIf": [
+        "knife",
+        "sword",
+        "gun",
+        "axe",
+        "dagger",
+        "bow "
+      ],
+      "hardOnly": true
+    },
+    {
+      "id": "sound",
+      "type": "introduce",
+      "text": "Introduce a sound or noise.",
+      "skipIf": [
+        "snore",
+        "sing",
+        "sang",
+        "bagpipe",
+        "ring",
+        "bang",
+        "rattle",
+        "shout",
+        "scream"
+      ],
+      "hardOnly": true
+    },
+    {
+      "id": "second-location",
+      "type": "introduce",
+      "text": "Add a second location.",
+      "hardOnly": true
+    },
+    {
+      "id": "landmark",
+      "type": "introduce",
+      "text": "Introduce a famous landmark.",
+      "hardOnly": true
+    },
+    {
+      "id": "ends-badly",
+      "type": "outcome",
+      "text": "Make the story end badly.",
+      "hardOnly": true
+    },
+    {
+      "id": "funny",
+      "type": "outcome",
+      "text": "Make the story funny or ridiculous.",
+      "hardOnly": true
+    },
+    {
+      "id": "lie-cheat",
+      "type": "outcome",
+      "text": "Make someone in the story lie or cheat.",
+      "skipIf": [
+        "lie",
+        "lied",
+        "cheat",
+        "trick"
+      ],
+      "hardOnly": true
+    },
+    {
+      "id": "past-future",
+      "type": "outcome",
+      "text": "Set the story in the distant past or future.",
+      "hardOnly": true
+    },
+    {
+      "id": "accident",
+      "type": "outcome",
+      "text": "Turn the story into an accident.",
+      "skipIf": [
+        "accident"
+      ],
+      "hardOnly": true
+    },
+    {
+      "id": "animal-main",
+      "type": "outcome",
+      "text": "Make an animal the main character.",
       "hardOnly": true
     }
   ]

@@ -62,7 +62,7 @@ Every objective is shared by all messages. The Mole is offered 3 that fit their 
 
 - `text`: what the Mole sees.
 - `skipIf` (optional): words meaning it's probably already done, so it isn't offered. They match at the start of a word, so `burn` also catches "burnt". End an entry with a space to match the whole word only (`"am "`).
-- `needs` (optional): what the message must contain for the objective to make sense. One or more of `number`, `colour`, `gendered` (he/she, man/woman, Mr/Mrs, king/queen…) or `time` (a time or day). These are defined in `lib/needs.js`.
+- `needs` (optional): what the message must contain for the objective to make sense. One or more of `number`, `colour`, `gendered` (he/she, man/woman, Mr/Mrs, king/queen…) `time` (a time or day), `name` (a person's name) or `multiSentence`. These are defined in `lib/needs.js`. Name detection uses a list of known names plus capitalised words mid-sentence, so add new names to `KNOWN_NAMES` and new place names to `NOT_NAMES` there.
 
 - `hardOnly` (optional): only offered when the lobby difficulty is set to **hard**. All the introduce and outcome objectives use it.
 
