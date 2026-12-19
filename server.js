@@ -50,6 +50,7 @@ function defaultSettings() {
     categories: CATEGORIES.slice(),
     difficulty: 'any',
     minPlayers: 5,
+    debug: false,         // host controls every bot by hand
   };
 }
 
@@ -139,10 +140,33 @@ function viewFor(room, pid) {
   return v;
 }
 
+function actorId(room, pid) {
+  if (room.settings.debug && pid === room.hostId && room.debugAs && room.players.get(room.debugAs)?.isBot) return room.debugAs;
+  return pid;
+}
+
+function needsAction(room, pid) {
+  const r = room.roundState;
+  if (!r) return false;
+  if (room.phase === 'transmit') return r.order[r.turnIndex] === pid;
+  if (room.phase === 'vote') return r.votes[pid] === undefined;
+  if (room.phase === 'judge') return r.judgeId === pid;
+  return false;
+}
+
 function broadcast(room) {
   for (const p of room.players.values()) {
     if (p.isBot || !p.socketId) continue;
-    io.to(p.socketId).emit('state', viewFor(room, p.id));
+    const as = actorId(room, p.id);
+    const v = viewFor(room, as);
+    if (room.settings.debug && p.id === room.hostId) {
+      v.debug = {
+        realId: p.id,
+        as,
+        puppets: playerList(room).filter(x => x.id === p.id || x.isBot).map(x => ({ id: x.id, name: x.name, needs: needsAction(room, x.id) })),
+      };
+    }
+    io.to(p.socketId).emit('state', v);
   }
 }
 
@@ -212,9 +236,10 @@ function startTurn(room) {
     const any = shuffle(pool.filter(o => !fits.includes(o)));
     r.objectiveOptions = [...best, ...rest, ...any].slice(0, 3);
   }
+  if (room.settings.debug) room.debugAs = p.isBot ? p.id : null; // follow the turn
   setPhaseTimer(room, room.settings.readySec * 1000, () => timeoutTurn(room));
   broadcast(room);
-  if (p.isBot) later(room, 700 + Math.random() * 800, () => playerReady(room, p.id));
+  if (p.isBot && !room.settings.debug) later(room, 700 + Math.random() * 800, () => playerReady(room, p.id));
 }
 
 function playerReady(room, pid) {
@@ -226,11 +251,11 @@ function playerReady(room, pid) {
     setPhaseTimer(room, room.settings.turnSec * 1000, () => timeoutTurn(room));
     broadcast(room);
     const p = room.players.get(pid);
-    if (p?.isBot) later(room, 1500 + Math.random() * 2500, () => submitTurn(room, pid, botRewrite(r.incoming)));
+    if (p?.isBot && !room.settings.debug) later(room, 1500 + Math.random() * 2500, () => submitTurn(room, pid, botRewrite(r.incoming)));
   });
   broadcast(room);
   const p = room.players.get(pid);
-  if (p?.isBot && pid === r.moleId) later(room, 500, () => chooseObjective(room, pid, r.objectiveOptions[0]?.id));
+  if (p?.isBot && !room.settings.debug && pid === r.moleId) later(room, 500, () => chooseObjective(room, pid, r.objectiveOptions[0]?.id));
 }
 
 function chooseObjective(room, pid, oid) {
@@ -279,7 +304,7 @@ function startVote(room) {
   setPhaseTimer(room, room.settings.voteSec * 1000, () => endVote(room));
   broadcast(room);
   for (const p of room.players.values()) {
-    if (!p.isBot) continue;
+    if (!p.isBot || room.settings.debug) continue;
     const others = [...room.players.keys()].filter(x => x !== p.id);
     later(room, 500 + Math.random() * 2000, () => castVote(room, p.id, rand(others)));
   }
@@ -312,6 +337,7 @@ function endVote(room) {
     judge = (hum.length ? rand(hum) : rand([...room.players.values()])).id;
   }
   r.judgeId = judge;
+  room.debugAs = null; // the host judges as themselves
   room.phase = 'judge';
   setPhaseTimer(room, room.settings.judgeSec * 1000, () => judgeObjective(room, judge, false));
   broadcast(room);
@@ -478,6 +504,7 @@ io.on('connection', socket => {
     cur.preservePct = clampInt(s.preservePct, 0, 100, cur.preservePct);
     cur.minPlayers = clampInt(s.minPlayers, 3, 12, cur.minPlayers);
     if (typeof s.allowSkipVote === 'boolean') cur.allowSkipVote = s.allowSkipVote;
+    if (typeof s.debug === 'boolean') cur.debug = s.debug;
     if (Array.isArray(s.categories)) { const c = s.categories.filter(x => CATEGORIES.includes(x)); if (c.length) cur.categories = c; }
     if (['any', 'easy', 'medium', 'hard'].includes(s.difficulty)) cur.difficulty = s.difficulty;
     broadcast(room);
@@ -506,21 +533,29 @@ io.on('connection', socket => {
     startGame(room);
   });
 
-  socket.on('ready', () => { if (room && me) playerReady(room, me.id); });
-  socket.on('objective', oid => { if (room && me) chooseObjective(room, me.id, oid); });
-  socket.on('submit', text => { if (room && me) submitTurn(room, me.id, text); });
+  const actor = () => actorId(room, me.id);
+  socket.on('ready', () => { if (room && me) playerReady(room, actor()); });
+  socket.on('objective', oid => { if (room && me) chooseObjective(room, actor(), oid); });
+  socket.on('submit', text => { if (room && me) submitTurn(room, actor(), text); });
 
   socket.on('chat', text => {
     if (!room || !me || !['discuss', 'vote', 'judge', 'results', 'final'].includes(room.phase)) return;
     text = String(text || '').trim().slice(0, 200);
     if (!text) return;
-    room.chat.push({ id: id(), pid: me.id, name: me.name, text });
+    const who = room.players.get(actor()) || me;
+    room.chat.push({ id: id(), pid: who.id, name: who.name, text });
     if (room.chat.length > 150) room.chat.shift();
     broadcast(room);
   });
 
   socket.on('skipToVote', () => { if (isHost()) startVote(room); });
-  socket.on('vote', t => { if (room && me) castVote(room, me.id, t); });
+  socket.on('vote', t => { if (room && me) castVote(room, actor(), t); });
+  socket.on('debugAs', pid => {
+    if (!isHost() || !room.settings.debug) return;
+    const p = room.players.get(pid);
+    room.debugAs = p && p.isBot ? p.id : null;
+    broadcast(room);
+  });
   socket.on('judge', achieved => { if (room && me) judgeObjective(room, me.id, achieved); });
   socket.on('nextRound', () => { if (isHost()) nextRound(room); });
   socket.on('backToLobby', () => { if (isHost() && room.phase === 'final') backToLobby(room); });

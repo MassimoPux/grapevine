@@ -166,3 +166,11 @@ ins{text-decoration:none;color:var(--pinkSoft);text-shadow:0 0 8px var(--pink);f
 
 .row .btn{letter-spacing:.12em;font-size:13px;padding:14px 6px}
 .row .btn svg{display:none}
+
+/* debug bar */
+.dbgbar{position:sticky;top:0;z-index:40;background:rgba(20,6,26,.96);border:1px dashed #ffcf5c;padding:8px;margin:8px 0 4px}
+.dbgtitle{font-size:10px;letter-spacing:.2em;color:#ffcf5c;margin-bottom:6px}
+.dbgchips{display:flex;flex-wrap:wrap;gap:6px}
+.dbgbar .chip{text-transform:none}
+.dbgbar .chip.needs{border-color:#ffcf5c;color:#ffe7a8}
+.dbgbar .chip.on{border-color:var(--green);color:var(--greenSoft);box-shadow:0 0 8px rgba(125,255,79,.5)}

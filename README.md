@@ -70,4 +70,6 @@ If fewer than 3 objectives fit perfectly, the game tops up with ones that meet `
 
 ## Testing alone
 
-The host can add **debug bots** in the lobby. Bots press ready, make small random mistakes, vote at random and judge at random.
+The host can add **debug bots** in the lobby. Normally bots play themselves: they press ready, make small random mistakes and vote at random.
+
+Turn on **Debug mode** in the lobby to control every bot yourself instead. A "Playing as" bar appears at the top, with a chip for you and each bot. Tap a chip to see that player's screen and act as them. Chips marked • still need to act. During transmission it switches to whoever's turn it is automatically. For judging, it switches back to you. Timers still run, so you may want to lengthen them in the lobby while testing.

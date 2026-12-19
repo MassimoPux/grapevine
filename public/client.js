@@ -24,7 +24,7 @@ const now = () => Date.now() + clockOffset;
 const secsLeft = d => d ? Math.max(0, Math.ceil((d - now()) / 1000)) : 0;
 const fmt = s => s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s);
 const ord = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
-const isHost = () => S && S.you && S.hostId === S.you.id;
+const isHost = () => S && S.you && S.hostId === (S.debug ? S.debug.realId : S.you.id);
 const nameOf = pid => S.players.find(p => p.id === pid)?.name || '?';
 
 function toast(msg) {
@@ -141,6 +141,7 @@ screens.lobby = () => {
       if (next.length) socket.emit('settings', { categories: next });
     } }, c)));
     const diff = h('select', { onchange: e => socket.emit('settings', { difficulty: e.target.value }) }, ['any', 'easy', 'medium', 'hard'].map(d => h('option', { value: d, selected: st.difficulty === d }, d)));
+    const dbg = h('select', { onchange: e => socket.emit('settings', { debug: e.target.value === 'on' }) }, h('option', { value: 'off', selected: !st.debug }, 'off'), h('option', { value: 'on', selected: st.debug }, 'on'));
     const skip = h('select', { onchange: e => socket.emit('settings', { allowSkipVote: e.target.value === 'yes' }) }, h('option', { value: 'yes', selected: st.allowSkipVote }, 'yes'), h('option', { value: 'no', selected: !st.allowSkipVote }, 'no'));
     return h('div', { class: 'settings' },
       'Rounds (0 = one per player)', num('rounds', 0, 20),
@@ -153,6 +154,7 @@ screens.lobby = () => {
       'Details kept for bonus (%)', num('preservePct', 0, 100),
       'Minimum players', num('minPlayers', 3, 12),
       'Difficulty (hard adds bigger Mole objectives)', diff,
+      'Debug mode (you control every bot)', dbg,
       h('div', { style: 'grid-column:1/-1;margin-top:4px' }, 'Categories'), cats);
   }
 
@@ -394,10 +396,24 @@ screens.final = resultsScreen(true);
 // ---------- render loop ----------
 function screenKey() {
   if (!S) return 'home';
-  if (S.phase === 'transmit') return S.transmit.isYourTurn ? `turn:${S.round}:${S.transmit.position}` : `wait:${S.round}`;
-  return `${S.phase}:${S.round}`;
+  const who = S.debug ? ':' + S.you.id : '';
+  if (S.phase === 'transmit') return (S.transmit.isYourTurn ? `turn:${S.round}:${S.transmit.position}` : `wait:${S.round}`) + who;
+  return `${S.phase}:${S.round}` + who;
+}
+const dbgBar = h('div', { class: 'dbgbar hidden' });
+app.before(dbgBar);
+function renderDebug() {
+  const d = S && S.debug && S.phase !== 'lobby' ? S.debug : null;
+  dbgBar.classList.toggle('hidden', !d);
+  if (!d) return;
+  dbgBar.replaceChildren(h('div', { class: 'dbgtitle' }, 'DEBUG · PLAYING AS'),
+    h('div', { class: 'dbgchips' }, d.puppets.map(p => h('button', {
+      class: 'chip' + (p.id === d.as ? ' on' : '') + (p.needs ? ' needs' : ''),
+      onclick: () => socket.emit('debugAs', p.id),
+    }, (p.id === d.realId ? 'You' : p.name.replace(/^Bot /, '')) + (p.needs ? ' •' : '')))));
 }
 function render() {
+  renderDebug();
   const key = screenKey();
   hdr.classList.toggle('small', !!S && S.phase !== 'lobby');
   if (key !== cur.key) {
