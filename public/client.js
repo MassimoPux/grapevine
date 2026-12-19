@@ -60,7 +60,7 @@ const bunchSVG = dead => dead
   : bunchIcon([3, 2, 1], 3.2, { cls: 'bunch' });
 const tendril = cls => `<svg class="tendril ${cls} glowG" viewBox="0 0 46 46" fill="none" stroke="#7dff4f" stroke-width="1.6" stroke-linecap="round"><path d="M4 42 C4 20 12 6 34 4"/><path d="M14 16 c-8 -2 -8 -10 -2 -10 s6 6 0 8"/><ellipse cx="26" cy="12" rx="6" ry="3" transform="rotate(-30 26 12)"/></svg>`;
 
-const label = text => { const l = h('div', { class: 'label', html: grapeSVG() }); l.append(h('span', null, text)); l.insertAdjacentHTML('beforeend', grapeSVG()); return l; };
+const label = text => h('div', { class: 'label' }, text);
 const btn = (text, onclick, cls = '') => { const b = h('button', { class: 'btn ' + cls, onclick, html: grapeSVG('#7dff4f', 'glowG') }); b.append(h('span', null, text)); b.insertAdjacentHTML('beforeend', grapeSVG('#7dff4f', 'glowG')); return b; };
 
 function timerRing() {
