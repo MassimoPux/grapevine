@@ -1,0 +1,61 @@
+{
+  "_readme": "PLACEHOLDER MESSAGES — replace these with your own. Each message needs: id (unique), category, difficulty (easy/medium/hard), text, and details. Each detail is a list of accepted spellings; the first one is its label. A detail counts as surviving if ANY spelling appears in the final message.",
+  "messages": [
+    {
+      "id": "mystery-01",
+      "category": "mystery",
+      "difficulty": "medium",
+      "text": "At 7:45 on Thursday evening, a man in a green jacket entered the Riverside Hotel carrying a brown suitcase. He left it beneath the reception desk before departing in a silver taxi.",
+      "details": [["7:45", "seven forty-five", "quarter to eight"], ["Thursday"], ["evening", "night"], ["man", "guy"], ["green"], ["jacket", "coat"], ["Riverside"], ["hotel"], ["brown"], ["suitcase", "case"], ["reception desk", "reception", "front desk"], ["silver"], ["taxi", "cab"]]
+    },
+    {
+      "id": "mystery-02",
+      "category": "mystery",
+      "difficulty": "medium",
+      "text": "Just after midnight, an old woman with a red umbrella knocked three times on the lighthouse door and slipped a sealed envelope under it.",
+      "details": [["midnight"], ["old", "elderly"], ["woman", "lady"], ["red"], ["umbrella"], ["three", "3"], ["lighthouse"], ["sealed"], ["envelope", "letter"]]
+    },
+    {
+      "id": "absurd-01",
+      "category": "absurd",
+      "difficulty": "easy",
+      "text": "A goat wearing a top hat won the village spelling bee by spelling the word marmalade backwards.",
+      "details": [["goat"], ["top hat", "hat"], ["village"], ["spelling bee"], ["marmalade"], ["backwards", "backward"]]
+    },
+    {
+      "id": "absurd-02",
+      "category": "absurd",
+      "difficulty": "medium",
+      "text": "Every Tuesday, Gary the plumber sings opera to his fourteen cactuses while riding a unicycle around the kitchen.",
+      "details": [["Tuesday"], ["Gary"], ["plumber"], ["opera"], ["fourteen", "14"], ["cactuses", "cacti", "cactus"], ["unicycle"], ["kitchen"]]
+    },
+    {
+      "id": "everyday-01",
+      "category": "everyday",
+      "difficulty": "easy",
+      "text": "Sarah bought six oranges and a loaf of sourdough at the Saturday market, then missed the 10:15 bus home.",
+      "details": [["Sarah"], ["six", "6"], ["oranges"], ["loaf", "bread"], ["sourdough"], ["Saturday"], ["market"], ["10:15", "ten fifteen", "quarter past ten"], ["bus"]]
+    },
+    {
+      "id": "everyday-02",
+      "category": "everyday",
+      "difficulty": "hard",
+      "text": "On the second floor of the library, two students argued about a blue notebook while the librarian, Mr Patel, quietly stamped forty overdue books.",
+      "details": [["second", "2nd"], ["floor"], ["library"], ["two", "2"], ["students"], ["blue"], ["notebook"], ["librarian"], ["Patel"], ["forty", "40"], ["overdue"], ["books"]]
+    },
+    {
+      "id": "fantasy-01",
+      "category": "fantasy",
+      "difficulty": "medium",
+      "text": "A young dragon with golden scales stole a crown from the dwarf king and hid it inside a frozen waterfall in the northern mountains.",
+      "details": [["young"], ["dragon"], ["golden", "gold"], ["scales"], ["crown"], ["dwarf"], ["king"], ["frozen", "icy"], ["waterfall"], ["northern", "north"], ["mountains"]]
+    },
+    {
+      "id": "fantasy-02",
+      "category": "fantasy",
+      "difficulty": "easy",
+      "text": "The wizard Orla turned her noisy neighbour into a purple frog during the full moon festival.",
+      "details": [["wizard", "witch"], ["Orla"], ["neighbour", "neighbor"], ["purple"], ["frog"], ["full moon"], ["festival"]]
+    }
+  ]
+}

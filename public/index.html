@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14061a">
+<title>Through The Grapevine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+ <header id="hdr">
+  <svg class="garland" viewBox="0 0 360 58" fill="none">
+   <g class="glowG" stroke="#7dff4f" stroke-width="1.8" stroke-linecap="round">
+    <path d="M0 14 C40 34 70 2 110 18 S160 30 180 14 S230 0 250 18 S320 34 360 14"/>
+    <path d="M110 18 c-4 -10 4 -14 8 -10"/><path d="M250 18 c4 -10 -4 -14 -8 -10"/><path d="M180 14 c0 -8 6 -10 9 -6"/>
+    <ellipse cx="46" cy="22" rx="9" ry="4.5" transform="rotate(-25 46 22)"/><ellipse cx="146" cy="25" rx="8" ry="4" transform="rotate(20 146 25)"/>
+    <ellipse cx="214" cy="9" rx="8" ry="4" transform="rotate(-20 214 9)"/><ellipse cx="314" cy="22" rx="9" ry="4.5" transform="rotate(25 314 22)"/>
+   </g>
+   <g class="glowP" stroke="#ff5cf0" stroke-width="1.5">
+    <g transform="translate(80 18)"><circle cx="0" cy="6" r="4"/><circle cx="-5" cy="12" r="4"/><circle cx="5" cy="12" r="4"/><circle cx="0" cy="18" r="4"/><circle cx="-4" cy="24" r="3.5"/><circle cx="4" cy="24" r="3.5"/><circle cx="0" cy="30" r="3.5"/></g>
+    <g transform="translate(180 15)"><circle cx="0" cy="6" r="3.6"/><circle cx="-4.5" cy="11.5" r="3.6"/><circle cx="4.5" cy="11.5" r="3.6"/><circle cx="0" cy="17" r="3.6"/><circle cx="0" cy="23" r="3.2"/></g>
+    <g transform="translate(280 18)"><circle cx="0" cy="6" r="4"/><circle cx="-5" cy="12" r="4"/><circle cx="5" cy="12" r="4"/><circle cx="0" cy="18" r="4"/><circle cx="-4" cy="24" r="3.5"/><circle cx="4" cy="24" r="3.5"/><circle cx="0" cy="30" r="3.5"/></g>
+   </g>
+  </svg>
+  <div class="l1">THROUGH THE</div>
+  <div class="l2">GRAPEVINE</div>
+  <div class="l3">— A LOUNGE OF WHISPERS —</div>
+  <div class="rule"></div>
+ </header>
+
+ <main id="app"></main>
+
+ <svg class="footer" viewBox="0 0 400 70" preserveAspectRatio="none" fill="none">
+  <g class="glowG" stroke="#7dff4f" stroke-width="1.6" stroke-linecap="round">
+   <path d="M0 10 C60 30 120 0 200 14 S330 30 400 8"/>
+   <path d="M70 18 C72 34 66 44 70 56"/><path d="M200 14 C204 28 196 36 200 46"/><path d="M320 20 C318 36 326 46 322 60"/>
+   <ellipse cx="140" cy="14" rx="9" ry="4.5" transform="rotate(15 140 14)"/><ellipse cx="262" cy="18" rx="9" ry="4.5" transform="rotate(-15 262 18)"/>
+  </g>
+  <g class="glowP" stroke="#ff5cf0" stroke-width="1.4">
+   <circle cx="70" cy="60" r="4"/><circle cx="64" cy="66" r="4"/><circle cx="76" cy="66" r="4"/>
+   <circle cx="200" cy="50" r="4"/><circle cx="194" cy="56" r="4"/><circle cx="206" cy="56" r="4"/><circle cx="200" cy="62" r="4"/>
+   <circle cx="322" cy="64" r="4"/><circle cx="316" cy="70" r="4"/><circle cx="328" cy="70" r="4"/>
+  </g>
+ </svg>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
