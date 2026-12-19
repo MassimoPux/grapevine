@@ -304,12 +304,12 @@ function endVote(room) {
   r.tally = tally;
   const innocents = room.players.size - 1;
   r.caught = (tally[r.moleId] || 0) > innocents / 2; // caught only by a strict majority of innocent players
-  // Host judges the objective unless the host is the Mole; then a random innocent judges.
+  // The host always judges the objective, even when the host is the Mole.
+  // If the host has left, a connected player judges so the round doesn't stall.
   let judge = room.hostId;
-  if (judge === r.moleId) {
-    const pool = [...room.players.values()].filter(p => p.id !== r.moleId);
-    const hum = pool.filter(p => !p.isBot && p.connected);
-    judge = (hum.length ? rand(hum) : rand(pool)).id;
+  if (!room.players.get(judge)?.connected) {
+    const hum = humans(room).filter(p => p.connected);
+    judge = (hum.length ? rand(hum) : rand([...room.players.values()])).id;
   }
   r.judgeId = judge;
   room.phase = 'judge';

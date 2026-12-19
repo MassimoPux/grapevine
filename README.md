@@ -24,7 +24,7 @@ New → Web Service → connect this repo. `render.yaml` sets the build and star
    - Waiting players never see whose turn it is or how long anyone takes.
 2. **Discussion.** The full chain is revealed, with word-level changes highlighted, and there's a chat.
 3. **Voting.** Votes are secret and simultaneous. You can't vote for yourself, and you can skip if the host allows it.
-4. **Judging.** The Mole and their objective are revealed. The host judges whether the objective was achieved. If the host was the Mole, a random innocent player judges instead.
+4. **Judging.** The Mole and their objective are revealed. The host always judges whether the objective was achieved, even when the host was the Mole.
 5. **Results.**
 
 ## Scoring
