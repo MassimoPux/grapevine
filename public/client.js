@@ -152,7 +152,7 @@ screens.lobby = () => {
       'Allow skipping a vote', skip,
       'Details kept for bonus (%)', num('preservePct', 0, 100),
       'Minimum players', num('minPlayers', 3, 12),
-      'Difficulty', diff,
+      'Difficulty (hard adds bigger Mole objectives)', diff,
       h('div', { style: 'grid-column:1/-1;margin-top:4px' }, 'Categories'), cats);
   }
 

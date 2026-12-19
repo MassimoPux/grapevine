@@ -1,5 +1,5 @@
 {
-  "_readme": "Mole objectives. The Mole is offered 3 at random from those that fit their incoming message. skipIf (optional): words meaning it's probably already done, so it isn't offered. needs (optional): what the message must contain for the objective to make sense — any of: number, colour, gendered, time (see lib/needs.js). The host judges whether it was achieved, so wording can be loose.",
+  "_readme": "Mole objectives. The Mole is offered 3 at random from those that fit their incoming message. skipIf (optional): words meaning it's probably already done, so it isn't offered. needs (optional): what the message must contain for the objective to make sense — any of: number, colour, gendered, time (see lib/needs.js). The host judges whether it was achieved, so wording can be loose. hardOnly (optional): only offered when the lobby difficulty is set to hard.",
   "objectives": [
     {
       "id": "colour-red",
@@ -60,13 +60,15 @@
       "id": "animal",
       "type": "introduce",
       "text": "Introduce an animal.",
-      "skipIf": []
+      "skipIf": [],
+      "hardOnly": true
     },
     {
       "id": "second-person",
       "type": "introduce",
       "text": "Introduce an extra person.",
-      "skipIf": []
+      "skipIf": [],
+      "hardOnly": true
     },
     {
       "id": "fire",
@@ -76,7 +78,8 @@
         "fire",
         "flame",
         "burn"
-      ]
+      ],
+      "hardOnly": true
     },
     {
       "id": "name-kevin",
@@ -84,13 +87,15 @@
       "text": "Make sure someone is named Kevin.",
       "skipIf": [
         "kevin"
-      ]
+      ],
+      "hardOnly": true
     },
     {
       "id": "food",
       "type": "introduce",
       "text": "Introduce a food.",
-      "skipIf": []
+      "skipIf": [],
+      "hardOnly": true
     },
     {
       "id": "no-time",
@@ -129,7 +134,8 @@
         "stole",
         "steal",
         "thief"
-      ]
+      ],
+      "hardOnly": true
     },
     {
       "id": "suspicious",
@@ -137,13 +143,15 @@
       "text": "Make someone in the story seem suspicious.",
       "skipIf": [
         "suspicious"
-      ]
+      ],
+      "hardOnly": true
     },
     {
       "id": "outdoors",
       "type": "outcome",
       "text": "Make the story take place outdoors.",
-      "skipIf": []
+      "skipIf": [],
+      "hardOnly": true
     },
     {
       "id": "romance",
@@ -153,7 +161,8 @@
         "love",
         "kiss",
         "date"
-      ]
+      ],
+      "hardOnly": true
     }
   ]
 }

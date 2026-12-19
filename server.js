@@ -205,10 +205,11 @@ function startTurn(room) {
   if (!p) { r.turnIndex++; return startTurn(room); } // player removed mid-round
   if (p.id === r.moleId) {
     // Best: fits the message and isn't already done. Top up with ones that at least fit, then anything.
-    const fits = OBJECTIVES.filter(o => meetsNeeds(o, r.incoming));
+    const pool = OBJECTIVES.filter(o => !o.hardOnly || room.settings.difficulty === 'hard');
+    const fits = pool.filter(o => meetsNeeds(o, r.incoming));
     const best = shuffle(fits.filter(o => !containsAny(r.incoming, o.skipIf)));
     const rest = shuffle(fits.filter(o => !best.includes(o)));
-    const any = shuffle(OBJECTIVES.filter(o => !fits.includes(o)));
+    const any = shuffle(pool.filter(o => !fits.includes(o)));
     r.objectiveOptions = [...best, ...rest, ...any].slice(0, 3);
   }
   setPhaseTimer(room, room.settings.readySec * 1000, () => timeoutTurn(room));
