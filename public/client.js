@@ -517,7 +517,8 @@ function renderDebug() {
     h('div', { class: 'dbgchips' }, d.puppets.map(p => h('button', {
       class: 'chip' + (p.id === d.as ? ' on' : '') + (p.needs ? ' needs' : ''),
       onclick: () => socket.emit('debugAs', p.id),
-    }, (p.id === d.realId ? 'You' : p.name.replace(/^Bot /, '')) + (p.needs ? ' •' : '')))));
+    }, (p.id === d.realId ? 'You' : p.name.replace(/^Bot /, '')) + (p.needs ? ' •' : ''))),
+    h('button', { class: 'chip follow' + (d.follow ? ' on' : ''), onclick: () => socket.emit('debugFollow', !d.follow) }, d.follow ? 'Following turn ✓' : 'Follow turn')));
 }
 function render() {
   renderDebug();

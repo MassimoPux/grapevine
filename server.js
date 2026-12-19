@@ -165,6 +165,7 @@ function broadcast(room) {
       v.debug = {
         realId: p.id,
         as,
+        follow: room.debugFollow !== false,
         puppets: playerList(room).filter(x => x.id === p.id || x.isBot).map(x => ({ id: x.id, name: x.name, needs: needsAction(room, x.id) })),
       };
     }
@@ -238,7 +239,7 @@ function startTurn(room) {
     const any = shuffle(pool.filter(o => !fits.includes(o)));
     r.objectiveOptions = [...best, ...rest, ...any].slice(0, 3);
   }
-  if (room.settings.debug) room.debugAs = p.isBot ? p.id : null; // follow the turn
+  if (room.settings.debug && room.debugFollow !== false) room.debugAs = p.isBot ? p.id : null; // follow the turn unless switched manually
   setPhaseTimer(room, room.settings.readySec * 1000, () => timeoutTurn(room));
   broadcast(room);
   if (p.isBot && !room.settings.debug) later(room, 700 + Math.random() * 800, () => playerReady(room, p.id));
@@ -563,6 +564,14 @@ io.on('connection', socket => {
     if (!isHost() || !room.settings.debug) return;
     const p = room.players.get(pid);
     room.debugAs = p && p.isBot ? p.id : null;
+    room.debugFollow = false; // a manual switch stops auto-following the turn
+    broadcast(room);
+  });
+  socket.on('debugFollow', on => {
+    if (!isHost() || !room.settings.debug) return;
+    room.debugFollow = !!on;
+    const r = room.roundState;
+    if (on && room.phase === 'transmit' && r) { const cur = room.players.get(r.order[r.turnIndex]); room.debugAs = cur && cur.isBot ? cur.id : null; }
     broadcast(room);
   });
   socket.on('judge', achieved => { if (room && me) judgeObjective(room, me.id, achieved); });
