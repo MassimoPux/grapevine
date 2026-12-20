@@ -45,7 +45,6 @@ function defaultSettings() {
     discussSec: 180,
     voteSec: 30,
     judgeSec: 60,
-    allowSkipVote: true,
     preservePct: 75,      // innocents get +1 if this % of original details survive
     categories: CATEGORIES.slice(),
     difficulty: 'any',
@@ -327,8 +326,7 @@ function startVote(room) {
 function castVote(room, pid, target) {
   const r = room.roundState;
   if (room.phase !== 'vote' || r.votes[pid] !== undefined) return;
-  if (target === 'skip') { if (!room.settings.allowSkipVote) return; }
-  else if (target === pid || !room.players.has(target)) return;
+  if (target === pid || !room.players.has(target)) return;
   r.votes[pid] = target;
   const need = voters(room).map(p => p.id);
   if (need.every(x => r.votes[x] !== undefined)) endVote(room);
@@ -375,7 +373,7 @@ function judgeObjective(room, pid, achieved) {
     } else {
       const v = r.votes[p.id];
       if (v === r.moleId) d += 2;
-      else if (v && v !== 'skip') d -= 1;
+      else if (v) d -= 1;
       if (preservedOK) d += 1;
     }
     p.score += d;
@@ -517,7 +515,6 @@ io.on('connection', socket => {
     cur.voteSec = clampInt(s.voteSec, 10, 120, cur.voteSec);
     cur.preservePct = clampInt(s.preservePct, 0, 100, cur.preservePct);
     cur.minPlayers = clampInt(s.minPlayers, 3, 12, cur.minPlayers);
-    if (typeof s.allowSkipVote === 'boolean') cur.allowSkipVote = s.allowSkipVote;
     if (typeof s.debug === 'boolean') cur.debug = s.debug;
     if (Array.isArray(s.categories)) { const c = s.categories.filter(x => CATEGORIES.includes(x)); if (c.length) cur.categories = c; }
     if (['any', 'easy', 'medium', 'hard'].includes(s.difficulty)) cur.difficulty = s.difficulty;

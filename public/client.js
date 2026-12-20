@@ -167,7 +167,6 @@ screens.lobby = () => {
     } }, c)));
     const diff = h('select', { onchange: e => socket.emit('settings', { difficulty: e.target.value }) }, ['any', 'easy', 'medium', 'hard'].map(d => h('option', { value: d, selected: st.difficulty === d }, d)));
     const dbg = h('select', { onchange: e => socket.emit('settings', { debug: e.target.value === 'on' }) }, h('option', { value: 'off', selected: !st.debug }, 'off'), h('option', { value: 'on', selected: st.debug }, 'on'));
-    const skip = h('select', { onchange: e => socket.emit('settings', { allowSkipVote: e.target.value === 'yes' }) }, h('option', { value: 'yes', selected: st.allowSkipVote }, 'yes'), h('option', { value: 'no', selected: !st.allowSkipVote }, 'no'));
     return h('div', { class: 'settings' },
       'Rounds (0 = one per player)', num('rounds', 0, 20),
       'Seconds to read the message', num('viewSec', 2, 30),
@@ -175,7 +174,6 @@ screens.lobby = () => {
       'Seconds to press ready', num('readySec', 10, 120),
       'Discussion seconds', num('discussSec', 30, 600),
       'Voting seconds', num('voteSec', 10, 120),
-      'Allow skipping a vote', skip,
       'Details kept for bonus (%)', num('preservePct', 0, 100),
       'Minimum players', num('minPlayers', 3, 12),
       'Difficulty (hard adds bigger Mole objectives)', diff,
@@ -446,8 +444,7 @@ screens.vote = () => {
     top.replaceChildren(h('div', { class: 'meta' }, h('span', null, 'Round ', h('em', null, String(S.round)), ` of ${S.roundsTotal}`), h('span', null, 'Vote · ', clock(S.deadline))));
     const mine = S.vote.yours;
     const opts = S.players.filter(p => p.id !== S.you.id).map(p => ({ id: p.id, name: p.name }));
-    if (S.settings.allowSkipVote) opts.push({ id: 'skip', name: 'Skip vote' });
-    list.replaceChildren(...opts.map(o => { const b = h('button', { class: 'votebtn' + (mine === o.id ? ' on' : ''), disabled: mine != null, html: grapeSVG(o.id === 'skip' ? '#7d6a8a' : '#ff5cf0') }); b.append(o.name); b.onclick = () => socket.emit('vote', o.id); return b; }));
+    list.replaceChildren(...opts.map(o => { const b = h('button', { class: 'votebtn' + (mine === o.id ? ' on' : ''), disabled: mine != null, html: grapeSVG() }); b.append(o.name); b.onclick = () => socket.emit('vote', o.id); return b; }));
     status.textContent = mine != null ? `Vote cast. ${S.vote.count} of ${S.vote.needed} have voted.` : `${S.vote.count} of ${S.vote.needed} have voted. Votes are secret until everyone is in.`;
     chat.update(S.chat);
   } };
@@ -456,13 +453,11 @@ screens.vote = () => {
 function revealBlock() {
   const r = S.reveal;
   const tallyRows = S.players.map(p => ({ p, n: r.tally[p.id] || 0 })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
-  const skips = r.tally.skip || 0;
   return h('div', null,
     h('div', { class: 'moleBanner' }, h('div', { class: 'sub' }, 'The Mole was'), h('div', { class: 'big' }, r.moleName),
       h('div', { class: 'sub' }, 'Secret objective: ', h('span', { class: 'pinkText' }, r.objective || '—'))),
     label('Votes'),
     h('ul', { class: 'tally' }, tallyRows.length ? tallyRows.map(x => h('li', { class: x.p.id === r.moleId ? 'mole' : '' }, h('span', null, x.p.name), h('span', null, String(x.n)))) : h('li', null, 'No votes')),
-    skips ? h('p', { class: 'sub center' }, `${skips} skipped`) : null,
     h('p', { class: 'sub center' }, r.caught ? h('span', { class: 'yes' }, 'The Mole was caught by the majority.') : h('span', { class: 'no' }, 'The Mole slipped past the majority.')));
 }
 

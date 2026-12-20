@@ -23,7 +23,7 @@ New → Web Service → connect this repo. `render.yaml` sets the build and star
    - **Timeouts:** if the writing timer runs out, whatever the player had typed is passed on as it is. Only an empty box, or missing the ready button, passes on the incoming message with half of its words replaced by `[static]`.
    - Waiting players never see whose turn it is or how long anyone takes.
 2. **Discussion.** The full chain is revealed, with word-level changes highlighted, and there's a chat.
-3. **Voting.** Votes are secret and simultaneous. You can't vote for yourself, and you can skip if the host allows it.
+3. **Voting.** Votes are secret and simultaneous. Everyone must vote for someone other than themselves.
 4. **Judging.** The Mole and their objective are revealed. The host always judges whether the objective was achieved, even when the host was the Mole.
 5. **Results.**
 
@@ -33,7 +33,6 @@ New → Web Service → connect this repo. `render.yaml` sets the build and star
 |---|---|
 | Innocent votes for the Mole | +2 |
 | Innocent votes for an innocent | −1 |
-| Innocent skips | 0 |
 | `preservePct`% of the original details survive (default 75%) | +1 to every innocent |
 | Mole achieves their objective | +3 |
 | Mole isn't caught (caught = more than half of the innocent players voted for them) | +2 |
